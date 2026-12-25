@@ -20,6 +20,14 @@ run {
     jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
 }
 
+// 仮名遣いの判定の評価: gradlew :kyukana-tools:aozoraDetect
+tasks.register('aozoraDetect', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.github.naofum.kyukana.tools.AozoraDetect'
+    workingDir = rootProject.projectDir
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Xmx2g'
+}
+
 // 青空文庫の旧仮名版と新仮名版を突き合わせた評価: gradlew :kyukana-tools:aozoraEval
 tasks.register('aozoraEval', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath

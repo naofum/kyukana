@@ -402,7 +402,7 @@ public final class AozoraEval {
     }
 
     /** zip を取得（キャッシュあり）して、中のテキストを返す。 */
-    private static String fetch(HttpClient http, String url) throws IOException, InterruptedException {
+    static String fetch(HttpClient http, String url) throws IOException, InterruptedException {
         Path cached = CACHE.resolve(url.substring(url.lastIndexOf('/') + 1));
         if (!Files.exists(cached)) {
             HttpResponse<byte[]> res = http.send(HttpRequest.newBuilder(URI.create(url)).build(),

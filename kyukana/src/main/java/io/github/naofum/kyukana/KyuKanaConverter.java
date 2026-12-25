@@ -106,6 +106,14 @@ public final class KyuKanaConverter {
         return convertWithMapping(text).text();
     }
 
+    /**
+     * 文が旧仮名遣いと判定できるか（{@link KanaStyleDetector#isKyukana(CharSequence)} と同じ）。
+     * 手がかりが少ない短い文では false になるので、作品やページなど長めの単位で判定するとよい。
+     */
+    public static boolean isKyukana(CharSequence text) {
+        return KanaStyleDetector.isKyukana(text);
+    }
+
     /** 変換後の文字列と、元の文字列との位置の対応を返す。 */
     public ConversionResult convertWithMapping(String text) {
         if (text == null) {

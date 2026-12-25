@@ -90,6 +90,35 @@ tts.speak(r.text(), TextToSpeech.QUEUE_FLUSH, null, "id");
 
 `TextToSpeech.getMaxSpeechInputLength()`（通常 4000 字）を超える文は、句点などで区切ってから変換・投入する。
 
+### 旧仮名遣いかどうかの判定
+
+現代仮名遣いの文を変換すると誤りが出る（ちがう→ちごう、しまう→しもう、おふくろ→おうくろ、という→とゆう など）。
+読み上げる文が旧仮名かどうか分からないときは、作品やページなど長めの単位で判定してから変換する。
+
+```java
+KanaStyle style = KanaStyleDetector.detect(wholeText);   // KYUKANA / GENDAI / UNKNOWN
+if (KyuKanaConverter.isKyukana(wholeText)) {             // KYUKANA のときだけ true
+    text = conv.convert(text);
+}
+KanaStyleDetector.score(text);                           // 旧・新それぞれの点数
+```
+
+旧仮名にしかない形（ゐ・でせう・言ふ・思ひます・やうな）と新仮名にしかない形（でしょう・ている・ような・という・言う）を数えて判定する。
+青空文庫の旧仮名版・新仮名版 99 組での結果:
+
+| 判定の単位 | 旧仮名の文を旧と判定 | 新仮名の文を新と判定 | 逆に判定した割合 |
+|---|---|---|---|
+| 作品全体 | 100% | 100% | 0% |
+| 冒頭 500 字 | 99% | 98% | 0%（残りは判定できない） |
+| 段落（101〜200 字） | 91% | 82% | 0.1% |
+| 段落（〜50 字） | 13〜48% | 8〜32% | 0.1〜0.9% |
+
+短い文は手がかりが少なく、ほとんどが UNKNOWN になる（逆の判定はまれ）。1 文ずつではなく、文書全体か冒頭の数千字で判定するとよい。
+
+```
+gradlew :kyukana-tools:aozoraDetect   # 判定の評価（data/report/aozora-detect.txt）
+```
+
 ## 構成
 
 ```
