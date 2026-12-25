@@ -1,0 +1,84 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+// Android を含む幅広い環境で使えるよう Java 8 の API / バイトコードに限定する
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.compilerArgs += ['-Xlint:-options']
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
+}
+
+jar {
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+    from(rootProject.file('NOTICE')) {
+        into 'META-INF'
+    }
+    from(rootProject.file('data/mto/LICENSE')) {
+        into 'META-INF'
+        rename { 'LICENSE-mto' }
+    }
+    from(rootProject.file('data/kkh/LICENSE')) {
+        into 'META-INF'
+        rename { 'LICENSE-kkh' }
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+            artifactId = 'kyukana'
+            pom {
+                name = 'kyukana'
+                description = '旧仮名遣いの文を読み上げ（TTS）用に現代仮名遣いへ変換する Java ライブラリー'
+                url = 'https://github.com/naofum/kyukana'
+                licenses {
+                    license {
+                        name = 'Apache License, Version 2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0'
+                    }
+                    license {
+                        name = 'BSD 2-Clause License（mto / kkh 由来の辞書データ）'
+                        url = 'https://opensource.org/licenses/BSD-2-Clause'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'naofum'
+                        name = 'Naofumi Fukue'
+                    }
+                }
+                scm {
+                    url = 'https://github.com/naofum/kyukana'
+                    connection = 'scm:git:https://github.com/naofum/kyukana.git'
+                }
+            }
+        }
+    }
+}

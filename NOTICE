@@ -1,0 +1,18 @@
+kyukana
+Copyright 2026 Naofumi Fukue
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes dictionary data derived from the following works,
+which are distributed under the BSD 2-Clause License.
+
+  mto (https://github.com/uakms/mto)
+    Copyright (c) 2014-2022, 奈幾乃
+    Used for: mto-exceptions.tsv, kyujitai.tsv
+    License: data/mto/LICENSE (META-INF/LICENSE-mto in the jar)
+
+  kkh (https://github.com/okikae/kkh)
+    Copyright (c) 2014-2026, 奈幾乃(uakms)
+    Copyright (c) 2024-2026, jn-njjp
+    Used for: kkh-selected.tsv
+    License: data/kkh/LICENSE (META-INF/LICENSE-kkh in the jar)

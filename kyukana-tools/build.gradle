@@ -1,0 +1,29 @@
+plugins {
+    id 'application'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+dependencies {
+    implementation project(':kyukana')
+    implementation 'io.github.java-diff-utils:java-diff-utils:4.12'
+}
+
+application {
+    mainClass = 'io.github.naofum.kyukana.tools.BuildDictionaries'
+}
+
+run {
+    workingDir = rootProject.projectDir
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+}
+
+// 青空文庫の旧仮名版と新仮名版を突き合わせた評価: gradlew :kyukana-tools:aozoraEval
+tasks.register('aozoraEval', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'io.github.naofum.kyukana.tools.AozoraEval'
+    workingDir = rootProject.projectDir
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8', '-Xmx2g'
+}

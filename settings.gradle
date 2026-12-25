@@ -1,0 +1,4 @@
+rootProject.name = 'kyu-kana'
+
+include 'kyukana'
+include 'kyukana-tools'
