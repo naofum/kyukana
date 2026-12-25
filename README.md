@@ -20,7 +20,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.github.naofum:kyukana:0.1.1'
+    implementation 'com.github.naofum:kyukana:0.1.2'
 }
 ```
 
@@ -160,7 +160,7 @@ gradlew :kyukana-tools:aozoraEval   # 結果は data/report/aozora-eval.txt（�
 テキストファイルの変換と、変換箇所の集計:
 
 ```
-java -cp kyukana/build/libs/kyukana-0.1.1.jar;kyukana-tools/build/classes/java/main ^
+java -cp kyukana/build/libs/kyukana-0.1.2.jar;kyukana-tools/build/classes/java/main ^
      io.github.naofum.kyukana.tools.ConvertFile 入力.txt 出力.txt
 java -cp （同上） io.github.naofum.kyukana.tools.ShowChanges 入力.txt 変更一覧.txt
 ```
