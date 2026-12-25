@@ -20,7 +20,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.github.naofum:kyukana:0.1.0'
+    implementation 'com.github.naofum:kyukana:0.1.1'
 }
 ```
 
@@ -44,7 +44,7 @@ conv.convert("私はさう思ひますが、彼は違ふと言つてゐました
 | 段階 | 例 |
 |---|---|
 | 踊り字の展開 | こゝろ→こころ、いよ〳〵→いよいよ、しば／＼→しばしば |
-| 旧字体→新字体（434 字） | 國學→国学、電燈→電灯 |
+| 旧字体→新字体（439 字） | 國學→国学、電燈→電灯 |
 | 例外辞書（最長一致） | けふ→きょう、言はない→言わない、いざ行かむ→いざ行かん |
 | ゐ・ゑ | ゐる→いる、こゑ→こえ |
 | ハ行転呼 | 思ひ→思い、考へる→考える、あはれ→あわれ |
@@ -131,7 +131,7 @@ gradlew :kyukana-tools:aozoraEval   # 結果は data/report/aozora-eval.txt（�
 テキストファイルの変換と、変換箇所の集計:
 
 ```
-java -cp kyukana/build/libs/kyukana-0.1.0.jar;kyukana-tools/build/classes/java/main ^
+java -cp kyukana/build/libs/kyukana-0.1.1.jar;kyukana-tools/build/classes/java/main ^
      io.github.naofum.kyukana.tools.ConvertFile 入力.txt 出力.txt
 java -cp （同上） io.github.naofum.kyukana.tools.ShowChanges 入力.txt 変更一覧.txt
 ```

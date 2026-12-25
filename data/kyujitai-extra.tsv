@@ -1,0 +1,7 @@
+# mto の kanji-jisyo にない旧字体（旧字体 TAB 新字体 TAB 備考）
+# 常用漢字表の康熙字典体と kyujitai.tsv を突き合わせて見つけたもの。BuildDictionaries が kyujitai.tsv に追加する。
+貳	弐	JIS X 0208
+旣	既	JIS X 0213
+吿	告	JIS X 0213
+尙	尚	JIS X 0213
+揷	挿	JIS X 0213

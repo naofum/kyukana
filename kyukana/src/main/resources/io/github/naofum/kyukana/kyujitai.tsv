@@ -1,5 +1,6 @@
 # 旧字体 TAB 新字体
 # 生成元: mto kanji-jisyo (https://github.com/uakms/mto) BSD-2-Clause, Copyright (c) 2014-2022, 奈幾乃
+#         と data/kyujitai-extra.tsv
 # このファイルは kyukana-tools の BuildDictionaries で生成する。直接編集しないこと。
 亞	亜
 惡	悪
@@ -435,3 +436,8 @@
 說	説
 閱	閲
 摑	掴
+貳	弐
+旣	既
+吿	告
+尙	尚
+揷	挿

@@ -229,9 +229,14 @@ public final class BuildDictionaries {
                 map.putIfAbsent(old, modern);
             }
         }
+        // mto にない旧字体の補足（常用漢字表の康熙字典体との突き合わせで見つけたもの）
+        for (Map.Entry<String, String> e : readTsv(Files.newInputStream(Paths.get("data", "kyujitai-extra.tsv"))).entrySet()) {
+            map.putIfAbsent(e.getKey(), e.getValue());
+        }
         StringBuilder sb = new StringBuilder();
         sb.append("# 旧字体 TAB 新字体\n");
         sb.append("# 生成元: mto kanji-jisyo (https://github.com/uakms/mto) BSD-2-Clause, Copyright (c) 2014-2022, 奈幾乃\n");
+        sb.append("#         と data/kyujitai-extra.tsv\n");
         sb.append("# このファイルは kyukana-tools の BuildDictionaries で生成する。直接編集しないこと。\n");
         map.forEach((k, v) -> sb.append(k).append('\t').append(v).append('\n'));
         Files.writeString(RES.resolve("kyujitai.tsv"), sb.toString(), StandardCharsets.UTF_8);

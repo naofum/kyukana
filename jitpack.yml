@@ -1,4 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - ./gradlew :kyukana:publishToMavenLocal
+  - ./gradlew :kyukana:test :kyukana:publishToMavenLocal
